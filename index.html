@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DNCA Invest Alpha Bonds B — Note client · Patrimy</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --c1: #062e28; /* vert très foncé, presque noir */
+    --c2: #084d3f; /* vert foncé */
+    --c3: #0a6e5c; /* vert-bleu profond */
+    --c4: #0d8c74; /* vert-bleu moyen */
+    --c5: #12b090; /* vert-bleu clair */
+    --c6: #8dd4c4; /* vert-bleu pâle */
+    --ink:   #eef7f4;
+    --muted: #a9c9c0;
+    --line:  rgba(141,212,196,0.16);
+    --card:  rgba(255,255,255,0.03);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--c1);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  /* ── NAV ── */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(6,46,40,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 0.7rem 1.5rem;
+  }
+  .nav-brand {
+    font-weight: 700; font-size: 0.95rem;
+    color: var(--ink); margin-right: auto;
+    letter-spacing: 0.03em;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .nav-brand .mark {
+    width: 20px; height: 20px; border-radius: 6px;
+    background: linear-gradient(140deg, var(--c5), var(--c3));
+  }
+  .nav-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: rgba(141,212,196,0.25); cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    border: none; padding: 0;
+  }
+  .nav-dot.active { background: var(--c5); transform: scale(1.3); }
+  .nav-dot:hover  { background: var(--c6); }
+  .nav-label {
+    font-size: 0.72rem; color: var(--muted); margin-left: 0.3rem;
+    font-weight: 300;
+  }
+
+  /* ── SLIDES CONTAINER ── */
+  .deck { margin-top: 3.5rem; display: flex; flex-direction: column; gap: 2rem; align-items: center; }
+
+  /* ── SLIDE ── */
+  .slide {
+    width: 100%; max-width: 980px;
+    background: linear-gradient(180deg, #073a32, #062e28);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+    overflow: hidden;
+    opacity: 0; transform: translateY(24px);
+    animation: fadeUp 0.6s ease forwards;
+    position: relative;
+  }
+  .slide:nth-child(1) { animation-delay: 0.05s; }
+  .slide:nth-child(2) { animation-delay: 0.12s; }
+  .slide:nth-child(3) { animation-delay: 0.19s; }
+  .slide:nth-child(4) { animation-delay: 0.26s; }
+  .slide:nth-child(5) { animation-delay: 0.33s; }
+
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+  /* ── HEADER BAND ── */
+  .slide-header {
+    padding: 1.5rem 2rem 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .slide-header h2 {
+    font-size: 1.5rem; font-weight: 700;
+    color: var(--ink); letter-spacing: -0.01em;
+    max-width: 640px; line-height: 1.25;
+  }
+  .slide-eyebrow {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--c5);
+    margin-bottom: 0.5rem;
+  }
+
+  /* ── SLIDE BODY ── */
+  .slide-body { padding: 1.8rem 2rem 1.4rem; }
+
+  /* ── FOOTER (signature Patrimy) ── */
+  .slide-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.9rem 2rem 1.1rem;
+    border-top: 1px solid var(--line);
+    margin-top: 0.4rem;
+  }
+  .footer-crumb { font-size: 0.72rem; color: var(--muted); line-height: 1.5; }
+  .footer-crumb b { color: var(--c6); font-weight: 500; }
+  .footer-copy { font-size: 0.68rem; color: rgba(169,201,192,0.55); text-align: right; line-height: 1.5; }
+
+  /* ══════════════════════════
+     SLIDE 1 — COVER
+  ══════════════════════════ */
+  .cover-top {
+    padding: 1.1rem 2rem;
+    display: flex; align-items: baseline; justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+  }
+  .cover-brand {
+    font-size: 0.85rem; font-weight: 600;
+    color: var(--c6); letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .cover-meta { font-size: 0.78rem; color: var(--muted); }
+
+  .cover-body { padding: 2.6rem 2rem 1.6rem; position: relative; }
+
+  .cover-body::before {
+    content: "";
+    position: absolute; top: -60px; right: -60px;
+    width: 320px; height: 320px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(18,176,144,0.28), transparent 70%);
+    pointer-events: none;
+  }
+
+  .cover-title {
+    font-size: 2.7rem; font-weight: 800;
+    color: var(--ink); line-height: 1.1;
+    margin-bottom: 0.6rem; letter-spacing: -0.02em;
+    position: relative;
+  }
+  .cover-isin {
+    font-size: 0.88rem; color: var(--muted);
+    letter-spacing: 0.04em; margin-bottom: 1.4rem;
+  }
+  .cover-tagline {
+    font-size: 1.05rem; color: var(--c6);
+    font-weight: 300; line-height: 1.55;
+    max-width: 560px; margin-bottom: 2.2rem;
+    border-left: 3px solid var(--c5);
+    padding-left: 1rem;
+  }
+
+  .kpi-row { display: flex; gap: 1rem; flex-wrap: wrap; position: relative; }
+  .kpi {
+    flex: 1; min-width: 160px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--c5);
+    padding: 0.95rem 1rem 0.85rem;
+    border-radius: 8px;
+  }
+  .kpi-val {
+    font-size: 1.5rem; font-weight: 700;
+    color: var(--c6); display: block; margin-bottom: 0.15rem;
+  }
+  .kpi-val.bright { color: var(--c5); }
+  .kpi-lbl { font-size: 0.8rem; color: var(--muted); }
+
+  /* ══════════════════════════
+     SLIDE 2 — POURQUOI
+  ══════════════════════════ */
+  .context-box {
+    background: rgba(18,176,144,0.08);
+    border-left: 3px solid var(--c5);
+    padding: 0.9rem 1.1rem;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.93rem; font-weight: 300;
+    color: var(--c6); line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  .args-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .arg-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px; padding: 1.1rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .arg-card:hover { border-color: var(--c4); transform: translateY(-2px); }
+  .arg-head {
+    display: flex; align-items: center; gap: 0.6rem;
+    margin-bottom: 0.7rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .arg-num {
+    background: rgba(18,176,144,0.15);
+    color: var(--c5);
+    font-size: 0.78rem; font-weight: 700;
+    padding: 0.18rem 0.5rem;
+    border-radius: 4px; flex-shrink: 0;
+  }
+  .arg-title { font-size: 0.95rem; font-weight: 600; color: var(--ink); }
+  .arg-body  { font-size: 0.88rem; color: var(--muted); line-height: 1.6; font-weight: 300; }
+
+  /* ══════════════════════════
+     SLIDE 3 — PERFORMANCE
+  ══════════════════════════ */
+  .perf-layout { display: grid; grid-template-columns: 1fr 260px; gap: 1.4rem; }
+
+  .chart-wrap { position: relative; }
+  .chart-title { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.6rem; text-align: center; }
+  .chart-svg   { width: 100%; height: 300px; display: block; overflow: visible; }
+
+  .chart-legend {
+    display: flex; gap: 1.2rem; margin-top: 0.5rem; justify-content: center;
+  }
+  .legend-item { display: flex; align-items: center; gap: 0.35rem; font-size: 0.78rem; color: var(--muted); }
+  .legend-dot  { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+  .stat-col { display: flex; flex-direction: column; gap: 0.8rem; }
+  .stat-callout {
+    background: rgba(18,176,144,0.08);
+    border-left: 3px solid var(--c5);
+    padding: 0.7rem 0.9rem;
+    border-radius: 0 8px 8px 0;
+  }
+  .stat-callout .sc-label { font-size: 0.78rem; font-weight: 700; color: var(--c6); margin-bottom: 0.2rem; }
+  .stat-callout .sc-body  { font-size: 0.82rem; color: var(--muted); line-height: 1.5; font-weight: 300; }
+  .stat-callout strong { color: var(--c5); }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--c4);
+    padding: 0.7rem 0.9rem;
+    border-radius: 0 8px 8px 0;
+  }
+  .stat-big  { font-size: 1.6rem; font-weight: 700; color: var(--c6); display: block; }
+  .stat-lbl  { font-size: 0.82rem; font-weight: 600; color: var(--ink); }
+  .stat-sub  { font-size: 0.75rem; color: var(--muted); font-weight: 300; }
+
+  /* ══════════════════════════
+     SLIDE 4 — RISQUE
+  ══════════════════════════ */
+  .sri-section { margin-bottom: 1.5rem; }
+  .sri-label-row {
+    font-size: 0.72rem; color: var(--muted); letter-spacing: 0.08em;
+    font-weight: 600; text-transform: uppercase;
+    margin-bottom: 0.7rem;
+  }
+  .sri-bar { display: flex; gap: 6px; align-items: flex-end; margin-bottom: 0.4rem; }
+  .sri-cell {
+    flex: 1; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; color: rgba(238,247,244,0.35);
+    font-size: 0.95rem; height: 36px;
+    background: rgba(255,255,255,0.04); transition: transform 0.2s;
+  }
+  .sri-cell.active {
+    background: linear-gradient(135deg, var(--c5), var(--c3));
+    color: var(--c1);
+    height: 48px; font-size: 1.2rem;
+    box-shadow: 0 4px 18px rgba(18,176,144,0.35);
+  }
+  .sri-caption {
+    display: flex; justify-content: space-between;
+    font-size: 0.75rem; color: var(--muted);
+  }
+  .sri-here {
+    font-size: 0.8rem; font-weight: 700; color: var(--c5);
+    margin-bottom: 1rem;
+  }
+
+  .risk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .risk-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--c4);
+    border-radius: 8px; padding: 1.1rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .risk-card:hover { border-color: var(--c4); transform: translateY(-2px); }
+  .risk-num  {
+    background: rgba(18,176,144,0.15); color: var(--c5);
+    font-size: 0.75rem; font-weight: 700;
+    padding: 0.15rem 0.45rem; border-radius: 4px;
+    display: inline-block; margin-bottom: 0.6rem;
+  }
+  .risk-title { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-bottom: 0.5rem; line-height: 1.35; }
+  .risk-body  { font-size: 0.83rem; color: var(--muted); line-height: 1.6; font-weight: 300; }
+
+  /* ══════════════════════════
+     SLIDE 5 — RECOMMANDATION
+  ══════════════════════════ */
+  .reco-layout { display: grid; grid-template-columns: 1fr 240px; gap: 1.6rem; }
+
+  .reco-headline {
+    font-size: 1.55rem; font-weight: 700;
+    color: var(--ink); line-height: 1.3;
+    margin-bottom: 1.1rem; letter-spacing: -0.01em;
+  }
+
+  .role-box {
+    background: rgba(18,176,144,0.08);
+    border-left: 3px solid var(--c5);
+    padding: 0.9rem 1.1rem;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 1.3rem;
+  }
+  .role-box .role-lbl { font-size: 0.78rem; font-weight: 700; color: var(--c6); margin-bottom: 0.3rem; letter-spacing: 0.03em; text-transform: uppercase; }
+  .role-box p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; font-weight: 300; }
+
+  .alloc-label { font-size: 0.72rem; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .alloc-table { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .alloc-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.65rem 1rem; font-size: 0.9rem; color: var(--ink);
+    border-bottom: 1px solid var(--line);
+  }
+  .alloc-row:last-child { border-bottom: none; }
+  .alloc-row:nth-child(even) { background: rgba(255,255,255,0.025); }
+  .alloc-pct { font-weight: 700; color: var(--c5); font-size: 1rem; }
+
+  .brief-col { display: flex; flex-direction: column; gap: 0.8rem; }
+  .brief-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--c4);
+    border-radius: 8px; padding: 0.9rem 1rem;
+    transition: border-color 0.2s;
+  }
+  .brief-card:hover { border-color: var(--c4); }
+  .brief-val { font-size: 1.6rem; font-weight: 700; color: var(--c6); display: block; margin-bottom: 0.2rem; }
+  .brief-lbl { font-size: 0.85rem; font-weight: 600; color: var(--ink); }
+  .brief-sub { font-size: 0.75rem; color: var(--muted); margin-top: 0.1rem; font-weight: 300; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 680px) {
+    .args-grid, .perf-layout, .risk-grid, .reco-layout { grid-template-columns: 1fr; }
+    .cover-title { font-size: 2rem; }
+    .kpi-row { flex-direction: column; }
+    .stat-col { flex-direction: row; flex-wrap: wrap; }
+    .stat-card, .stat-callout { flex: 1; min-width: 140px; }
+    .slide-footer { flex-direction: column; gap: 0.4rem; align-items: flex-start; }
+    .footer-copy { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <span class="nav-brand"><span class="mark"></span>Patrimy</span>
+  <button class="nav-dot active" onclick="scrollTo(0)"></button>
+  <button class="nav-dot" onclick="scrollTo(1)"></button>
+  <button class="nav-dot" onclick="scrollTo(2)"></button>
+  <button class="nav-dot" onclick="scrollTo(3)"></button>
+  <button class="nav-dot" onclick="scrollTo(4)"></button>
+  <span class="nav-label">5 pages</span>
+</nav>
+
+<div class="deck" id="deck">
+
+  <!-- ══ SLIDE 1 — COVER ══ -->
+  <div class="slide" id="s0">
+    <div class="cover-top">
+      <span class="cover-brand">Patrimy · Nos Produits</span>
+      <span class="cover-meta">Note d'investissement · Usage confidentiel · Avril 2026</span>
+    </div>
+    <div class="cover-body">
+      <div class="cover-title">DNCA Invest<br>Alpha Bonds</div>
+      <div class="cover-isin">Part B — EUR &nbsp;·&nbsp; LU1694789535</div>
+      <p class="cover-tagline">Un fonds obligataire flexible, régulier et peu risqué, conçu pour performer dans tous les environnements de marché.</p>
+      <div class="kpi-row">
+        <div class="kpi">
+          <span class="kpi-val bright">SRI 2/7</span>
+          <span class="kpi-lbl">Risque faible</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-val">★★★★★</span>
+          <span class="kpi-lbl">Morningstar 5 ans</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-val">~29 Md€</span>
+          <span class="kpi-lbl">Encours total géré</span>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <div class="footer-crumb"><b>DNCA Invest Alpha Bonds</b></div>
+      <div class="footer-copy">Patrimy © Tous droits réservés.<br>Document strictement confidentiel</div>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 2 — POURQUOI ══ -->
+  <div class="slide" id="s1">
+    <div class="slide-header">
+      <div class="slide-eyebrow">Contexte de marché</div>
+      <h2>Pourquoi ce fonds, pourquoi maintenant ?</h2>
+    </div>
+    <div class="slide-body">
+      <div class="context-box">
+        Contexte 2026 : taux en baisse progressive, spreads tendus, tensions géopolitiques persistantes (Ukraine, Moyen-Orient, droits de douane US). Dans cet environnement incertain, les fonds obligataires classiques restent vulnérables aux chocs. Il faut un outil qui sache s'adapter.
+      </div>
+      <div class="args-grid">
+        <div class="arg-card">
+          <div class="arg-head">
+            <span class="arg-num">01</span>
+            <span class="arg-title">Flexibilité totale</span>
+          </div>
+          <p class="arg-body">Positions longues ou courtes sur les taux et obligations. Le gérant s'adapte en temps réel — il ne subit pas le marché.</p>
+        </div>
+        <div class="arg-card">
+          <div class="arg-head">
+            <span class="arg-num">02</span>
+            <span class="arg-title">Protection prouvée en crise</span>
+          </div>
+          <p class="arg-body">En 2022, quand le marché obligataire perdait −11 %, ce fonds a gagné +6,3 %. Une performance rare obtenue grâce aux positions vendeuses sur les taux.</p>
+        </div>
+        <div class="arg-card">
+          <div class="arg-head">
+            <span class="arg-num">03</span>
+            <span class="arg-title">Régularité sur 5 ans</span>
+          </div>
+          <p class="arg-body">Aucune année négative depuis sa création. Une constance rarissime récompensée par la note maximale Morningstar : 5 étoiles.</p>
+        </div>
+        <div class="arg-card">
+          <div class="arg-head">
+            <span class="arg-num">04</span>
+            <span class="arg-title">Risque maîtrisé — SRI 2/7</span>
+          </div>
+          <p class="arg-body">Indicateur officiel de 2 sur 7, soit le niveau d'un fonds monétaire amélioré. Volatilité cible inférieure à 5 % par an.</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <div class="footer-crumb"><b>DNCA Invest Alpha Bonds</b></div>
+      <div class="footer-copy">Patrimy © Tous droits réservés.<br>Document strictement confidentiel</div>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 3 — PERFORMANCE ══ -->
+  <div class="slide" id="s2">
+    <div class="slide-header">
+      <div class="slide-eyebrow">Track record</div>
+      <h2>Une performance régulière, même en crise</h2>
+    </div>
+    <div class="slide-body">
+      <div class="perf-layout">
+        <div class="chart-wrap">
+          <div class="chart-title">Performance annuelle comparée (%)</div>
+          <svg class="chart-svg" id="chartSvg" viewBox="0 0 420 300" preserveAspectRatio="xMidYMid meet"></svg>
+          <div class="chart-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#12b090"></div>DNCA Alpha Bonds B</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#0a6e5c"></div>Marché HY Euro moyen</div>
+          </div>
+        </div>
+        <div class="stat-col">
+          <div class="stat-callout">
+            <div class="sc-label">2022 — L'année test</div>
+            <div class="sc-body">Marché : −11,4 %<br>DNCA : <strong>+6,3 %</strong></div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-big">+28 %</span>
+            <div class="stat-lbl">Cumul 2021–2025</div>
+            <div class="stat-sub">5 années consécutives positives</div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-big">0</span>
+            <div class="stat-lbl">Année négative</div>
+            <div class="stat-sub">Depuis la création du fonds</div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-big">&lt; 5 %</span>
+            <div class="stat-lbl">Volatilité cible / an</div>
+            <div class="stat-sub">Objectif contractuel DNCA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <div class="footer-crumb"><b>DNCA Invest Alpha Bonds</b></div>
+      <div class="footer-copy">Patrimy © Tous droits réservés.<br>Document strictement confidentiel</div>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 4 — RISQUE ══ -->
+  <div class="slide" id="s3">
+    <div class="slide-header">
+      <div class="slide-eyebrow">Profil de risque</div>
+      <h2>Un profil de risque parmi les plus faibles de sa catégorie</h2>
+    </div>
+    <div class="slide-body">
+      <div class="sri-section">
+        <div class="sri-label-row">Indicateur Synthétique de Risque (SRI) — Document d'Informations Clés</div>
+        <div class="sri-bar">
+          <div class="sri-cell">1</div>
+          <div class="sri-cell active">2</div>
+          <div class="sri-cell">3</div>
+          <div class="sri-cell">4</div>
+          <div class="sri-cell">5</div>
+          <div class="sri-cell">6</div>
+          <div class="sri-cell">7</div>
+        </div>
+        <div class="sri-caption">
+          <span>← Risque plus faible</span>
+          <span>Risque plus élevé →</span>
+        </div>
+        <div class="sri-here">◀ Vous êtes ici</div>
+      </div>
+      <div class="risk-grid">
+        <div class="risk-card">
+          <span class="risk-num">1</span>
+          <div class="risk-title">Capital non garanti,<br>mais risque très faible</div>
+          <p class="risk-body">SRI 2 signifie que la volatilité cible est inférieure à 5 %/an. Un fonds actions affiche en général un SRI de 5 à 7.</p>
+        </div>
+        <div class="risk-card">
+          <span class="risk-num">2</span>
+          <div class="risk-title">Duration flexible :<br>bouclier anti-taux</div>
+          <p class="risk-body">Le gérant ajuste la sensibilité aux taux entre −3 et +7 ans. En cas de remontée, il peut s'y positionner favorablement.</p>
+        </div>
+        <div class="risk-card">
+          <span class="risk-num">3</span>
+          <div class="risk-title">Diversification mondiale :<br>anti-choc géopolitique</div>
+          <p class="risk-body">Exposition internationale sans contrainte géographique. Réduit l'impact d'un choc localisé (zone euro, guerre commerciale US).</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <div class="footer-crumb"><b>DNCA Invest Alpha Bonds</b></div>
+      <div class="footer-copy">Patrimy © Tous droits réservés.<br>Document strictement confidentiel</div>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE 5 — RECOMMANDATION ══ -->
+  <div class="slide" id="s4">
+    <div class="slide-header">
+      <div class="slide-eyebrow">Recommandation</div>
+      <h2>Notre recommandation</h2>
+    </div>
+    <div class="slide-body">
+      <div class="reco-layout">
+        <div>
+          <div class="reco-headline">Intégrer ce fonds dans votre allocation obligataire.</div>
+          <div class="role-box">
+            <div class="role-lbl">Rôle dans le portefeuille</div>
+            <p>Poche obligataire défensive. Alternative aux fonds euros avec un rendement supérieur attendu. Amortisseur en cas de choc de marché.</p>
+          </div>
+          <div class="alloc-label">Allocation suggérée selon le profil client</div>
+          <div class="alloc-table">
+            <div class="alloc-row"><span>Profil Prudent</span><span class="alloc-pct">15 – 25 %</span></div>
+            <div class="alloc-row"><span>Profil Équilibré</span><span class="alloc-pct">10 – 15 %</span></div>
+            <div class="alloc-row"><span>Profil Dynamique</span><span class="alloc-pct">5 – 10 %</span></div>
+          </div>
+        </div>
+        <div class="brief-col">
+          <div class="brief-card">
+            <span class="brief-val">4 – 5 %</span>
+            <div class="brief-lbl">Rendement attendu / an</div>
+            <div class="brief-sub">Scénario central 2026–2028</div>
+          </div>
+          <div class="brief-card">
+            <span class="brief-val">5 ★</span>
+            <div class="brief-lbl">Note Morningstar (5 ans)</div>
+            <div class="brief-sub">Catégorie oblig. flex. intl.</div>
+          </div>
+          <div class="brief-card">
+            <span class="brief-val">3 ans min.</span>
+            <div class="brief-lbl">Horizon recommandé</div>
+            <div class="brief-sub">Selon DNCA Finance</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <div class="footer-crumb"><b>DNCA Invest Alpha Bonds</b></div>
+      <div class="footer-copy">Patrimy © Tous droits réservés.<br>Document strictement confidentiel</div>
+    </div>
+  </div>
+
+</div><!-- /deck -->
+
+<script>
+// ── SVG Bar chart (palette Patrimy) ─────────────────────────────
+(function() {
+  const years  = ['2021','2022','2023','2024','2025'];
+  const dnca   = [4.8,   6.3,   5.4,   4.2,   5.3];
+  const market = [2.8,  -11.4,  12.4,   8.6,   5.6];
+
+  const svg    = document.getElementById('chartSvg');
+  const W = 420, H = 300;
+  const padL = 32, padR = 10, padTop = 24, padBot = 32;
+  const chartW = W - padL - padR;
+  const chartH = H - padTop - padBot;
+
+  const minV = -14, maxV = 14;
+  const range = maxV - minV;
+
+  function yPx(v) { return padTop + chartH * (1 - (v - minV) / range); }
+  const zero = yPx(0);
+
+  const ns = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, txt) {
+    const e = document.createElementNS(ns, tag);
+    Object.entries(attrs).forEach(([k,v]) => e.setAttribute(k, v));
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  }
+
+  [-10, -5, 0, 5, 10].forEach(v => {
+    const y = yPx(v);
+    svg.appendChild(el('line', {
+      x1: padL, x2: W - padR, y1: y, y2: y,
+      stroke: v === 0 ? 'rgba(238,247,244,0.35)' : 'rgba(141,212,196,0.15)',
+      'stroke-width': v === 0 ? 1.5 : 1,
+      'stroke-dasharray': v === 0 ? '' : '3,3'
+    }));
+    svg.appendChild(el('text', {
+      x: padL - 4, y: y + 4,
+      'text-anchor': 'end',
+      'font-size': '9', fill: '#a9c9c0', 'font-family': 'Outfit, sans-serif'
+    }, (v > 0 ? '+' : '') + v + '%'));
+  });
+
+  const groupW = chartW / years.length;
+  const barW   = groupW * 0.32;
+  const gap    = groupW * 0.06;
+
+  years.forEach((yr, i) => {
+    const gx = padL + i * groupW + groupW * 0.1;
+
+    [[dnca[i], '#12b090'], [market[i], '#0a6e5c']].forEach(([val, color], bi) => {
+      const bx  = gx + bi * (barW + gap);
+      const y0  = zero;
+      const y1  = yPx(val);
+      const top    = Math.min(y0, y1);
+      const height = Math.abs(y0 - y1);
+
+      const rect = el('rect', {
+        x: bx, y: top, width: barW, height: Math.max(height, 1),
+        fill: color, rx: 2
+      });
+      svg.appendChild(rect);
+
+      const isNeg = val < 0;
+      const lblY  = isNeg ? y1 + 11 : y1 - 4;
+      const lbl = el('text', {
+        x: bx + barW / 2, y: lblY,
+        'text-anchor': 'middle',
+        'font-size': '8.5',
+        'font-weight': '700',
+        fill: isNeg ? '#8dd4c4' : '#eef7f4',
+        'font-family': 'Outfit, sans-serif'
+      }, (val > 0 ? '+' : '') + val.toFixed(1).replace('.0','') + '%');
+      svg.appendChild(lbl);
+    });
+
+    svg.appendChild(el('text', {
+      x: padL + i * groupW + groupW / 2, y: H - padBot + 16,
+      'text-anchor': 'middle',
+      'font-size': '10', fill: '#a9c9c0', 'font-family': 'Outfit, sans-serif'
+    }, yr));
+  });
+})();
+
+// ── Nav scroll dots ───────────────────────────────────────────
+const slides = ['s0','s1','s2','s3','s4'];
+const dots   = document.querySelectorAll('.nav-dot');
+
+function scrollTo(idx) {
+  document.getElementById(slides[idx]).scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const i = slides.indexOf(e.target.id);
+      dots.forEach((d,j) => d.classList.toggle('active', i===j));
+    }
+  });
+}, { threshold: 0.5 });
+
+slides.forEach(id => obs.observe(document.getElementById(id)));
+</script>
+</body>
+</html>
